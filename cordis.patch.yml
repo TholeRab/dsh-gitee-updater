@@ -1,0 +1,4 @@
+# dsh-gitee-updater: adds a Gitee tab to the Plugins page.
+- insert:
+    - id: gitee-updater
+      name: dsh-gitee-updater

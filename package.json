@@ -1,0 +1,44 @@
+{
+  "name": "dsh-gitee-updater",
+  "version": "0.1.0",
+  "description": "DSH plugin: add plugins from Gitee repositories by owner/repo in the Add plugin dropdown, and check Gitee release tags in the plugin detail version info.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TholeRab/dsh-gitee-updater.git"
+  },
+  "homepage": "https://github.com/TholeRab/dsh-gitee-updater#readme",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  }
+}
