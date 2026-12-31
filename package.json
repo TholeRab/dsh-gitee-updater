@@ -1,7 +1,7 @@
 {
   "name": "dsh-gitee-updater",
-  "version": "0.1.0",
-  "description": "DSH plugin: add plugins from Gitee repositories by owner/repo in the Add plugin dropdown, and check Gitee release tags in the plugin detail version info.",
+  "version": "0.2.0",
+  "description": "DSH plugin: add plugins from Gitee repositories by owner/repo in the Add plugin dropdown, and check or update Gitee release tags from the native plugin detail version panel.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -40,6 +40,6 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.4.0-rc.1 <0.4.1-0"
+    "dsh": ">=0.4.0-rc.1 <0.4.2-0"
   }
 }

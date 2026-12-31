@@ -25,7 +25,7 @@ const prim = {
   Tooltip: 'Tooltip', MenuItemButton: 'MenuItemButton', FailureNotice: 'FailureNotice',
 };
 
-test('client bundle registers add-menu item, detail badge, detail section and dialog overlay', async () => {
+test('client bundle registers add-menu item, detail badge, version panel, hero action and dialog overlay', async () => {
   const { registrations } = await loadClient();
   assert.equal(registrations.length, 1);
   const reg = registrations[0];
@@ -57,6 +57,7 @@ test('client bundle registers add-menu item, detail badge, detail section and di
     'plugins.add.actions#gitee-add',
     'plugins.detail.badge#gitee-badge',
     'plugins.detail.section#gitee-versions',
+    'plugins.detail.actions#gitee-hero-action',
     'shell.overlay#gitee-dialogs',
   ]);
 });

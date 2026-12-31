@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compareSemver, parseGiteeSource, parseSemver, selectLatestTag } from '../lib/gitee.js';
+import { compareSemver, listSemverTagsFromApi, parseGiteeSource, parseSemver, selectLatestTag, selectLatestTagFromApi } from '../lib/gitee.js';
 
 test('parseGiteeSource reads a pinned Gitee source and rejects other hosts', () => {
   const parsed = parseGiteeSource('https://gitee.com/iJetLi/deepseek-harness-codearts.git#f5870b07f6638a6b3451e3c482aa0aabdfd7719e');
@@ -48,4 +48,28 @@ test('selectLatestTag uses the tag object for lightweight tags', () => {
   assert.deepEqual(selectLatestTag(output), {
     tag: 'v1.2.3', version: '1.2.3', commit: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
   });
+});
+test('Gitee API tag objects give versions, commits and dates newest first', () => {
+  const payload = [
+    { name: 'v0.4.0-rc.9', commit: { sha: '1ba0f5ed42dba33a3f142786f0f1075f11529ace', date: '2026-12-28T10:00:00+08:00' }, tagger: { name: 'a', date: '2026-12-28T10:05:00+08:00' } },
+    { name: 'wip/rate-limit-rc2', commit: { sha: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', date: '2026-12-29T10:00:00+08:00' } },
+    { name: 'v0.4.0-rc.10', commit: { sha: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' }, tagger: { date: 'not-a-date' } },
+    { name: 'v0.4.0-rc.2', commit: { sha: 'cccccccccccccccccccccccccccccccccccccccc' } },
+    { name: 'v0.4.0', commit: { sha: 'dddddddddddddddddddddddddddddddddddddddd' } },
+    { name: 'v0.4.0-rc.9', commit: { sha: 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee' } },
+    { name: 'bad', commit: { sha: 'xyz' } },
+    null,
+  ];
+  const tags = listSemverTagsFromApi(payload);
+  assert.deepEqual(tags.map(t => t.version), ['0.4.0', '0.4.0-rc.10', '0.4.0-rc.9', '0.4.0-rc.9', '0.4.0-rc.2']);
+  assert.equal(tags[0].tag, 'v0.4.0');
+  assert.equal(tags[1].commit, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb');
+  assert.equal(tags[1].publishedAt, undefined);
+  assert.equal(tags[2].commit, '1ba0f5ed42dba33a3f142786f0f1075f11529ace');
+  assert.equal(tags[2].publishedAt, '2026-12-28T02:05:00.000Z');
+  assert.equal(tags[2].prerelease, true);
+  assert.equal(tags[0].prerelease, false);
+  assert.deepEqual(selectLatestTagFromApi(payload), tags[0]);
+  assert.equal(selectLatestTagFromApi({}), undefined);
+  assert.deepEqual(listSemverTagsFromApi('not-an-array'), []);
 });
